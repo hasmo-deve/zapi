@@ -1,67 +1,22 @@
-# ZAPI – lokálny štartovací projekt
+# ZAPI – redizajn v1
 
-Toto je prvá prezentačná verzia webovej stránky ZAPI. Zatiaľ neobsahuje databázu, registráciu ani skutočné AI automatizácie. Tie doplníme v ďalších etapách.
+Súkromný vývojový náhľad v Codespaces. Nezverejňovať pred schválením.
 
-## 1. Čo potrebuješ nainštalovať
-
-1. **Node.js (LTS):** https://nodejs.org/
-   - Stiahni verziu označenú ako LTS.
-   - Spusti inštalátor a ponechaj predvolené nastavenia.
-2. **Visual Studio Code:** https://code.visualstudio.com/
-   - V ňom budeme otvárať a upravovať súbory projektu.
-
-Po inštalácii zavri a znovu otvor terminál alebo VS Code.
-
-## 2. Otvor projekt
-
-1. Rozbaľ ZIP súbor `ZAPI.zip` do priečinka, napríklad `Dokumenty/ZAPI`.
-2. Otvor Visual Studio Code.
-3. Vyber **File → Open Folder** a otvor priečinok `ZAPI`.
-4. V hornom menu vyber **Terminal → New Terminal**.
-
-## 3. Spusti webovú stránku
-
-Do terminálu vo VS Code vlož tieto príkazy, každý potvrď klávesom Enter:
-
+Z koreňa repozitára:
 ```bash
+cd ZAPI
 npm install
+npm run dev -- --hostname 0.0.0.0
 ```
+V záložke Ports otvorte port 3000 v prehliadači. Ponechajte viditeľnosť portu Private.
 
-Počkaj, kým sa nainštalujú závislosti. Potom zadaj:
+## Prvá verzia
+- Responzívna stránka v slovenčine: Meta Ads, automatizácia dopytov, automatizácia faktúr.
+- Svetlofialové akcenty, animované logo a SVG čiara viazaná na skutočnú pozíciu scrollu; rešpektuje reduced motion.
+- Výber balíka predvyplní formulár; mobilné menu a FAQ.
+- Formulár je výslovne iba demo, nevytvára sieťové požiadavky, neodosiela ani neukladá dáta.
+- Ceny sú pracovný návrh. Platby, n8n, Meta a fakturácia zatiaľ nie sú prepojené.
+- Zákaz indexovania je nastavený v metadata, ale nie je náhradou za súkromný hosting.
+- Žiadne prihlasovanie, účty klientov ani databáza.
 
-```bash
-npm run dev
-```
-
-V termináli sa zobrazí lokálna adresa, zvyčajne:
-
-```text
-http://localhost:3000
-```
-
-Podrž Ctrl a klikni na adresu, alebo ju skopíruj do prehliadača.
-
-Webová stránka beží iba na tvojom počítači. Zatiaľ nie je zverejnená na internete.
-
-## 4. Ako web vypnúť
-
-V termináli, v ktorom beží `npm run dev`, stlač:
-
-```text
-Ctrl + C
-```
-
-Ak chceš web znovu spustiť, otvor terminál v priečinku projektu a zadaj `npm run dev`.
-
-## 5. Kde upravovať obsah
-
-- `src/app/page.tsx` – texty, sekcie a obsah stránky.
-- `src/app/globals.css` – farby, veľkosti, rozloženie a dizajn.
-- `src/app/layout.tsx` – názov stránky a základné HTML nastavenia.
-
-## 6. Dôležité upozornenie
-
-- Do projektu zatiaľ nevkladaj API kľúče ani heslá.
-- Kontakt je zatiaľ ukážkový `mailto` odkaz na `hello@zapi.sk`; pred zverejnením ho zmeníme na skutočný kontakt.
-- Grafické ilustrácie automatizácií sú vytvorené pomocou CSS, takže stránka nepotrebuje externé obrázky.
-- V prvej fáze nepoužívame Supabase, OpenAI ani n8n. Pridáme ich až vtedy, keď bude pripravená prezentačná časť.
+Pred publikovaním: overiť finálne ceny, firemné údaje a zásady ochrany údajov; zapojiť a otestovať služby; odstrániť demo označenie až po funkčnom napojení; preveriť závislosti a bezpečnostné aktualizácie; upraviť robots podľa rozhodnutia vlastníka.
