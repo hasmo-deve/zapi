@@ -39,32 +39,79 @@ function ServiceVisual({type}: {type: string}) {
 }
 
 const demoScenarios = [
-  { title: "Meta Ads", icon: Megaphone, intro: "Firma, ktorá rekonštruuje domy, chce získať viac žiadostí o cenovú ponuku.", action: "Spustiť ukážku kampane", steps: [
-    ["Zadanie kampane", "Cieľ: dopyty na rekonštrukcie. Pripravíme publikum, rozpočet a reklamu s výzvou na cenovú ponuku."],
-    ["Reklama na Facebooku a Instagrame", "Ukážkový text: Plánujete rekonštrukciu domu? Nechajte si pripraviť individuálnu cenovú ponuku."],
-    ["Vyhodnotenie", "Modelový rozpočet 300 € / 25 dopytov = 12 € za dopyt. Porovnáme kvalitu dopytov a upravíme kampaň."]
-  ] },
-  { title: "Dopyty", icon: MessageSquareText, intro: "Zákazník chce zrekonštruovať dom a cez web požiada o cenovú ponuku.", action: "Simulovať nový dopyt", steps: [
-    ["Prichádza dopyt", "Dobrý deň, plánujem rekonštrukciu domu s rozlohou 120 m². Vedeli by ste mi pripraviť cenovú ponuku?"],
-    ["Automatická odpoveď", "Ďakujeme za váš záujem. Na prípravu ponuky prosíme o lokalitu, požadovaný rozsah prác a približný termín."],
-    ["Odovzdanie firme", "Dopyt je v evidencii, zodpovedná osoba dostáva upozornenie. Cenovú ponuku následne pripraví firma."]
-  ] },
-  { title: "Faktúry", icon: FileText, intro: "Stavebná firma dokončila dohodnutú etapu prác a potvrdila sumu na fakturáciu.", action: "Simulovať vystavenie faktúry", steps: [
-    ["Dokončená etapa", "Schválená etapa rekonštrukcie: 1 200 €. Fakturačné údaje a cena boli potvrdené firmou."],
-    ["Vystavenie a odoslanie", "Fakturačný systém vytvorí ukážkovú faktúru podľa nastavených pravidiel a odošle ju zákazníkovi."],
-    ["Kontrola splatnosti", "Ak systém eviduje nezaplatenú faktúru po splatnosti, odošle dohodnutú pripomienku. Úhradu kontroluje cez dostupné prepojenie."]
-  ] },
+  {
+    title: "Meta Ads", icon: Megaphone, sender: "Majiteľ stavebnej firmy", subject: "Zadanie marketingovej kampane", channel: "Požiadavka pre ZAPI", field: "Čo chcete dosiahnuť?",
+    request: "Dobrý deň, robíme rekonštrukcie kúpeľní a chceme viac zákazníkov v okolí Bratislavy. Rozpočet na reklamu máme 300 € mesačne.",
+    task: "Príprava marketingového riešenia",
+    steps: [["Návrh kampane", "Cieľ: nové dopyty. Lokalita: Bratislava a okolie. Rozpočet: 300 € mesačne."], ["Príprava reklamy", "ZAPI pripraví reklamný vizuál, text a formulár na získanie kontaktov. Kampaň sa spustí až po schválení."]],
+    outputTitle: "Návrh reklamy · Facebook / Instagram", outputText: "Plánujete novú kúpeľňu? Nechajte si pripraviť individuálnu cenovú ponuku na rekonštrukciu.", result: "Výsledky kampane budeme merať a optimalizovať podľa skutočných dopytov."
+  },
+  {
+    title: "Dopyty", icon: MessageSquareText, sender: "Záujemca o rekonštrukciu", subject: "Nový dopyt z webu", channel: "Kontaktný formulár firmy", field: "Vaša správa",
+    request: "Dobrý deň, potrebujem položiť dlažbu v kuchyni a na chodbe, približne 35 m². Koľko by to stálo a kedy máte voľný termín?",
+    task: "n8n · automatické spracovanie dopytu",
+    steps: [["Prijatie a spracovanie", "Služba: pokládka dlažby • Rozloha: 35 m². Dopyt sa uloží do dohodnutej evidencie."], ["Notifikácia firme", "Zodpovedná osoba dostane upozornenie s požiadavkou a potrebou pripraviť ponuku."]],
+    outputTitle: "Automatická odpoveď zákazníkovi", outputText: "Dobrý deň, ďakujeme za dopyt! Radi vám pripravíme cenovú ponuku. Prosíme ešte o lokalitu, stav podkladu a preferovaný termín. Náš tím sa vám následne ozve.", result: "Zákazník dostal potvrdenie a firma má všetky podklady na ďalší krok. Konečnú cenu schvaľuje firma."
+  },
+  {
+    title: "Faktúry", icon: FileText, sender: "Pracovník stavebnej firmy", subject: "Požiadavka na fakturáciu", channel: "Schválená dokončená zákazka", field: "Údaje o zákazke",
+    request: "Pokládka dlažby – zákazka DEMO-001. Práca dokončená a schválená. Dohodnutá suma na úhradu 1 200 €. Fakturačné údaje sú overené.",
+    task: "n8n · automatická fakturácia",
+    steps: [["Kontrola podkladov", "Systém overí schválenie zákazky, sumu a potrebné fakturačné údaje."], ["Prepojenie s fakturáciou", "Fakturačný systém vystaví doklad podľa nastavených pravidiel, odošle ho a zaeviduje splatnosť."]],
+    outputTitle: "Ukážková faktúra", outputText: "DEMO-001 · Pokládka dlažby · Suma na úhradu: 1 200 € · Splatnosť: 14 dní. Doklad je v ukážke označený ako odoslaný.", result: "Pri neuhradenej faktúre môže systém poslať pripomienku. Úhradu sleduje cez dostupné prepojenie."
+  }
 ];
 
-function SolutionDemo() {
-  const [active, setActive] = useState(0);
-  const [stage, setStage] = useState(0);
-  const scenario = demoScenarios[active];
+function SolutionDemo({ selection, onSelect }: { selection: { index: number; run: number }; onSelect: (index: number) => void }) {
+  const scenario = demoScenarios[selection.index];
+  const [typed, setTyped] = useState("");
+  const [phase, setPhase] = useState(0);
+  const timerRef = useRef<number | null>(null);
+  useEffect(() => {
+    setTyped("");
+    setPhase(0);
+    if (!selection.run) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(scenario.request);
+      setPhase(5);
+      return;
+    }
+    const started = performance.now();
+    const typingDuration = Math.max(1500, scenario.request.length * 22);
+    const interval = window.setInterval(() => {
+      const elapsed = performance.now() - started;
+      const count = Math.min(scenario.request.length, Math.floor(elapsed / typingDuration * scenario.request.length));
+      setTyped(scenario.request.slice(0, count));
+      if (elapsed < typingDuration + 350) setPhase(1);
+      else if (elapsed < typingDuration + 1050) setPhase(2);
+      else if (elapsed < typingDuration + 1900) setPhase(3);
+      else if (elapsed < typingDuration + 2800) setPhase(4);
+      else { setPhase(5); window.clearInterval(interval); timerRef.current = null; }
+    }, 30);
+    timerRef.current = interval;
+    return () => { window.clearInterval(interval); timerRef.current = null; };
+  }, [selection, scenario]);
+  const sent = phase >= 2;
   return <section className="section demo-section" id="ukazky"><div className="container">
-    <div className="section-heading"><div><span className="eyebrow">02 / UKÁŽKA RIEŠENIA</span><h2>Od reklamy až po<br/><span>zaplatenú faktúru.</span></h2></div><p>Predstavte si stavebnú firmu. Pozrite si, ako môžu naše služby pomôcť od prvého oslovenia zákazníka až po fakturáciu.</p></div>
-    <div className="demo-panel"><div className="demo-tabs" role="group" aria-label="Vyberte ukážku">{demoScenarios.map((item,i)=><button type="button" key={item.title} aria-pressed={active===i} className={active===i?"active":""} onClick={()=>{setActive(i);setStage(0);}}><item.icon size={19}/>{item.title}</button>)}</div>
-      <div className="demo-body"><div className="demo-intro"><span className="demo-kicker"><span className="tiny-dot"/> INTERAKTÍVNE DEMO</span><h3>{scenario.title} v praxi</h3><p>{scenario.intro}</p><button type="button" className="button primary" onClick={()=>setStage(stage===3?0:stage+1)}>{stage===0?scenario.action:stage===3?"Zopakovať ukážku":"Ďalší krok"} <ArrowRight size={17}/></button><div className="demo-progress" aria-label={"Krok "+stage+" z 3"}>{[1,2,3].map(i=><span key={i} className={stage>=i?"filled":""}/>)}</div><p className="demo-disclaimer">Simulácia s fiktívnymi údajmi, nie skutočné výsledky ani bežiaca automatizácia.</p></div>
-      <div className="demo-output" aria-live="polite">{scenario.steps.map(([title,description],i)=><div className={"demo-step"+(stage>i?" revealed":"")} key={active+"-"+i}><span className="demo-step-icon">{stage>i?<Check size={17}/>:("0"+(i+1))}</span><div><h4>{title}</h4><p>{stage>i?description:"Čaká na predchádzajúci krok."}</p></div></div>)}</div></div>
+    <div className="section-heading"><div><span className="eyebrow">02 / UKÁŽKA RIEŠENIA</span><h2>Pozrite sa, ako<br/><span>to funguje.</span></h2></div><p>Vyberte si službu a sledujte, ako sa požiadavka vyplní, odošle a premení na konkrétne riešenie.</p></div>
+    <div className="demo-panel">
+      <div className="demo-tabs" role="group" aria-label="Vyberte ukážku">{demoScenarios.map((item,i)=><button type="button" key={item.title} aria-pressed={selection.index===i} className={selection.index===i?"active":""} onClick={()=>onSelect(i)}><item.icon size={19}/>{item.title}</button>)}</div>
+      <div className="live-demo-body" key={selection.index}>
+        <div className="live-demo-input"><div className="live-demo-bar"><div className="window-dots"><i/><i/><i/></div><span>{scenario.channel}</span></div>
+          <div className="live-demo-form"><div className="demo-kicker"><span className="tiny-dot"/> {scenario.subject}</div>
+            <div className="demo-field-label">Od</div><div className="demo-readonly-field"><span className="demo-avatar">{scenario.sender.charAt(0)}</span>{scenario.sender}</div>
+            <div className="demo-field-label">{scenario.field}</div><div className={"demo-typing-field"+(phase===1?" typing":"")} aria-label={sent?scenario.request:"Ukážkový text požiadavky"}><span>{typed || <span className="typing-placeholder">Sem sa napíše požiadavka…</span>}</span>{phase===1&&<i className="typing-caret" aria-hidden="true"/>}</div>
+            <div className={"demo-send"+(sent?" sent":"")}><span>{sent?"Požiadavka odoslaná": "Odoslať požiadavku"}</span>{sent?<Check size={18}/>:<ArrowRight size={18}/>}</div>
+            <div className="demo-controls"><button type="button" className="button secondary" onClick={()=>onSelect(selection.index)}>{phase===0?"Spustiť animáciu":"Prehrať znova"} <ArrowRight size={16}/></button>{phase>0&&phase<5&&<button type="button" className="demo-skip" onClick={()=>{if(timerRef.current!==null){window.clearInterval(timerRef.current);timerRef.current=null;}setTyped(scenario.request);setPhase(5);}}>Preskočiť</button>}</div>
+          </div>
+        </div>
+        <div className="live-demo-connector" aria-hidden="true"><div className={"connector-line"+(sent?" active":"")}/><span className={sent?"active":""}><Zap size={22} fill="currentColor"/></span><div className={"connector-line"+(phase>=3?" active":"")}/></div>
+        <div className="live-demo-output"><div className="live-demo-bar"><div className="window-dots"><i/><i/><i/></div><span>ZAPI / riešenie</span></div><div className="live-demo-results"><div className="demo-kicker"><span className="tiny-dot"/> {scenario.task}</div>
+          <div className="demo-status" role="status">{phase===0?"Čaká na spustenie":phase===1?"Zákazník píše…":phase===2?"Požiadavka prijatá":phase<5?"Spracováva sa…":"Ukážka dokončená"}</div>
+          {scenario.steps.map(([title,description],i)=><div className={"demo-step"+(phase>=i+3?" revealed":"")} key={title}><span className="demo-step-icon">{phase>=i+3?<Check size={17}/>:("0"+(i+1))}</span><div><h4>{title}</h4><p>{phase>=i+3?description:"Čaká na spracovanie."}</p></div></div>)}
+          <div className={"demo-final"+(phase>=5?" revealed":"")}><div className="demo-final-title"><scenario.icon size={19}/><strong>{scenario.outputTitle}</strong></div>{phase>=5?<><p>{scenario.outputText}</p><div className="demo-final-note"><CircleCheck size={16}/>{scenario.result}</div></>:<p className="typing-placeholder">Výsledok sa zobrazí po spracovaní.</p>}</div>
+        </div></div>
+      </div><p className="demo-disclaimer live-demo-disclaimer">Animovaná simulácia s fiktívnymi údajmi. Neodosiela správy, reklamy ani faktúry a zatiaľ nie je napojená na živé služby.</p>
     </div>
   </div></section>;
 }
@@ -73,6 +120,8 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [selected, setSelected] = useState("Individuálna ponuka");
   const [submitted, setSubmitted] = useState(false);
+  const [demoSelection, setDemoSelection] = useState({ index: 0, run: 0 });
+  function playDemo(index: number) { setDemoSelection(prev => ({ index, run: prev.run + 1 })); }
   const mainRef = useRef<HTMLElement>(null);
   const boltRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -227,8 +276,8 @@ export default function Home() {
         </section>
         <section className="section" id="sluzby"><div className="container">
           <div className="section-heading"><div><span className="eyebrow">01 / NAŠE SLUŽBY</span><h2>Tri služby.<br/><span>Tri konkrétne riešenia.</span></h2></div><p>Získavajte nových zákazníkov a zjednodušte procesy, ktoré vám každý deň zaberajú čas.</p></div>
-          <div className="services-grid">{services.map(s => <article className="service-card" key={s.no}><div className="service-info"><div className="card-top"><span className="service-icon"><s.icon size={23}/></span><span>{s.no} / ZAPI</span></div><h3>{s.title}</h3><div className="service-problem"><span>VÁŠ PROBLÉM</span><p>{s.problem}</p></div><div className="service-solution"><span>NAŠE RIEŠENIE</span><p>{s.solution}</p></div><ul>{s.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul><a className="inline-link" href="#kontakt" onClick={() => choosePlan(s.title)}>Mám záujem <ArrowUpRight size={17}/></a></div><div className="service-preview"><ServiceVisual type={s.visual}/><div className="service-benefit"><span><Check size={16}/> ČO ZÍSKATE</span><p>{s.benefit}</p></div></div></article>)}</div><p className="illustration-note">Grafiky zobrazujú príklady fungovania služieb, nie reálne výsledky klientov.</p></div></section>
-        <SolutionDemo/>
+          <div className="services-grid">{services.map((s,i) => <article className="service-card" key={s.no}><div className="service-info"><div className="card-top"><span className="service-icon"><s.icon size={23}/></span><span>{s.no} / ZAPI</span></div><h3>{s.title}</h3><div className="service-problem"><span>VÁŠ PROBLÉM</span><p>{s.problem}</p></div><div className="service-solution"><span>NAŠE RIEŠENIE</span><p>{s.solution}</p></div><ul>{s.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul><div className="service-actions"><a className="button secondary" href="#ukazky" onClick={()=>playDemo(i)}>Ako to funguje <ArrowRight size={17}/></a><a className="inline-link" href="#kontakt" onClick={() => choosePlan(s.title)}>Mám záujem <ArrowUpRight size={17}/></a></div></div><div className="service-preview"><ServiceVisual type={s.visual}/><div className="service-benefit"><span><Check size={16}/> ČO ZÍSKATE</span><p>{s.benefit}</p></div></div></article>)}</div><p className="illustration-note">Grafiky zobrazujú príklady fungovania služieb, nie reálne výsledky klientov.</p></div></section>
+        <SolutionDemo selection={demoSelection} onSelect={playDemo}/>
         <section className="section process-section" id="proces"><div className="container process-grid"><div><span className="eyebrow">03 / SPOLUPRÁCA</span><h2>Od nápadu<br/>k <span>výsledkom.</span></h2><p className="section-copy">Bez zbytočných komplikácií. Najprv pochopíme vaše podnikanie, potom vytvoríme riešenie, ktoré dáva zmysel práve vám.</p><a href="#kontakt" className="inline-link">Poďme sa porozprávať <ArrowRight size={17}/></a></div><div className="steps">{steps.map(([title,desc],i) => <article className="step" key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={18}/></article>)}</div></div></section>
         <section className="section" id="cennik"><div className="container"><div className="section-heading"><div><span className="eyebrow">04 / BALÍKY</span><h2>Vyberte si svoj<br/><span>ďalší krok.</span></h2></div><p>Pre menšie firmy aj rastúce podnikanie. Rozsah a konkrétne podmienky potvrdíme pred spoluprácou.</p></div><div className="plans-grid">{plans.map(plan => <article key={plan.name} className={"plan" + (plan.featured ? " featured" : "")}><div className="plan-top"><h3>{plan.name}</h3>{plan.featured && <span>ODPORÚČAME</span>}</div><p>{plan.description}</p><div className="price"><small>od</small> {plan.price}<sup>€</sup><span> / mesiac</span></div><ul>{plan.items.map(item => <li key={item}><Check size={17}/>{item}</li>)}</ul><a className={"button " + (plan.featured ? "primary" : "secondary")} href="#kontakt" onClick={() => choosePlan("ZAPI " + plan.name)}>Vybrať balík <ArrowUpRight size={17}/></a></article>)}</div><p className="pricing-note">Orientačné ceny. Reklamný rozpočet, externé nástroje a prípadné jednorazové implementácie nie sú zahrnuté. Platba sa nespúšťa automaticky.</p></div></section>
         <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow">05 / OTÁZKY</span><h2>Dobré vedieť.</h2><p className="section-copy">O spolupráci so ZAPI, marketingu a automatizáciách.</p></div><div className="faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}<ChevronDown size={19}/></summary><p>{a}</p></details>)}</div></div></section>
