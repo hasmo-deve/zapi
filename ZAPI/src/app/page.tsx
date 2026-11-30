@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, FileText, Megaphone, Menu, MessageSquareText, X, Zap } from "lucide-react";
 
 const services = [
-  { no: "01", icon: Megaphone, title: "Meta Ads & marketing", lead: "Oslovte tých správnych ľudí.", description: "Pripravíme reklamné kampane na Facebooku a Instagrame, kreatívy a texty. Výsledky pravidelne vyhodnocujeme a kampane optimalizujeme.", items: ["Stratégia a nastavenie kampaní", "Reklamné videá a vizuály", "Optimalizácia a pravidelné reporty"], visual: "campaign" },
-  { no: "02", icon: MessageSquareText, title: "Automatizácia dopytov", lead: "Každý dopyt má svoju hodnotu.", description: "Prepojíme web, reklamy a e-mail, aby sa nové dopyty dostali k správnym ľuďom a zákazníci nemuseli čakať na prvú odpoveď.", items: ["Automatické potvrdenie dopytu", "Notifikácie a evidencia kontaktov", "Pripomienky a rezervácie termínov"], visual: "leads" },
-  { no: "03", icon: FileText, title: "Automatizácia faktúr", lead: "Menej administratívy, viac času.", description: "Prepojíme vaše existujúce nástroje a fakturačný systém. Faktúry sa môžu vystaviť a odoslať automaticky po splnení dohodnutých podmienok.", items: ["Vystavenie a odoslanie faktúr", "Kontrola splatnosti a úhrad", "Pripomienky nezaplatených faktúr"], visual: "invoice" },
+  { no: "01", icon: Megaphone, title: "Meta Ads & marketing", problem: "Platíte za reklamu, ale neprichádza dosť relevantných zákazníkov.", solution: "Pripravíme a spravujeme reklamy na Facebooku a Instagrame. Testujeme kreatívy, publikum a ponuky, vyhodnocujeme cenu za dopyt a upravujeme kampane podľa výsledkov.", benefit: "Viete, kam smeruje reklamný rozpočet a ktoré kampane prinášajú dopyty.", items: ["Stratégia, nastavenie a správa kampaní", "Reklamné videá, grafika a texty", "Testovanie kreatív a pravidelné reporty"], visual: "campaign" },
+  { no: "02", icon: MessageSquareText, title: "Automatizácia dopytov", problem: "Dopyty prichádzajú z rôznych miest a niektoré zostávajú bez odpovede.", solution: "Prepojíme formuláre, reklamy a e-mail. Nový dopyt dostane okamžité potvrdenie, uloží sa do dohodnutej evidencie a váš tím dostane upozornenie aj potrebné informácie.", benefit: "Rýchlejšia reakcia na zákazníkov a menej prehliadnutých príležitostí.", items: ["Automatické potvrdenie prijatia dopytu", "Evidencia kontaktov a upozornenia", "Pripomienky a rezervácie termínov"], visual: "leads" },
+  { no: "03", icon: FileText, title: "Automatizácia faktúr", problem: "Ručné vystavovanie faktúr a kontrola úhrad vám zaberajú čas.", solution: "Prepojíme váš fakturačný nástroj s objednávkami alebo dokončenými službami. Po splnení dohodnutých podmienok sa faktúra vystaví a odošle; pri nezaplatenej faktúre môže systém poslať pripomienku.", benefit: "Menej opakujúcej sa administratívy a lepší prehľad o splatnostiach.", items: ["Vystavenie a odoslanie faktúr", "Kontrola úhrad cez dostupné prepojenia", "Pripomienky nezaplatených faktúr"], visual: "invoice" },
 ];
 
 const plans = [
@@ -38,6 +38,37 @@ function ServiceVisual({type}: {type: string}) {
   return <div className="mini-visual" aria-hidden="true"><div className="mini-head"><span>INVOICE WORKFLOW</span><span className="tiny-dot"/></div><div className="invoice-demo"><span className="invoice-icon"><FileText size={25}/></span><div><strong>Faktúra</strong><small>Pripravená na odoslanie</small></div><CircleCheck size={21} className="mint"/></div><div className="mini-foot"><span>Vytvorenie</span><span>Odoslanie</span><span>Úhrada</span></div></div>;
 }
 
+const demoScenarios = [
+  { title: "Meta Ads", icon: Megaphone, intro: "Firma, ktorá rekonštruuje domy, chce získať viac žiadostí o cenovú ponuku.", action: "Spustiť ukážku kampane", steps: [
+    ["Zadanie kampane", "Cieľ: dopyty na rekonštrukcie. Pripravíme publikum, rozpočet a reklamu s výzvou na cenovú ponuku."],
+    ["Reklama na Facebooku a Instagrame", "Ukážkový text: Plánujete rekonštrukciu domu? Nechajte si pripraviť individuálnu cenovú ponuku."],
+    ["Vyhodnotenie", "Modelový rozpočet 300 € / 25 dopytov = 12 € za dopyt. Porovnáme kvalitu dopytov a upravíme kampaň."]
+  ] },
+  { title: "Dopyty", icon: MessageSquareText, intro: "Zákazník chce zrekonštruovať dom a cez web požiada o cenovú ponuku.", action: "Simulovať nový dopyt", steps: [
+    ["Prichádza dopyt", "Dobrý deň, plánujem rekonštrukciu domu s rozlohou 120 m². Vedeli by ste mi pripraviť cenovú ponuku?"],
+    ["Automatická odpoveď", "Ďakujeme za váš záujem. Na prípravu ponuky prosíme o lokalitu, požadovaný rozsah prác a približný termín."],
+    ["Odovzdanie firme", "Dopyt je v evidencii, zodpovedná osoba dostáva upozornenie. Cenovú ponuku následne pripraví firma."]
+  ] },
+  { title: "Faktúry", icon: FileText, intro: "Stavebná firma dokončila dohodnutú etapu prác a potvrdila sumu na fakturáciu.", action: "Simulovať vystavenie faktúry", steps: [
+    ["Dokončená etapa", "Schválená etapa rekonštrukcie: 1 200 €. Fakturačné údaje a cena boli potvrdené firmou."],
+    ["Vystavenie a odoslanie", "Fakturačný systém vytvorí ukážkovú faktúru podľa nastavených pravidiel a odošle ju zákazníkovi."],
+    ["Kontrola splatnosti", "Ak systém eviduje nezaplatenú faktúru po splatnosti, odošle dohodnutú pripomienku. Úhradu kontroluje cez dostupné prepojenie."]
+  ] },
+];
+
+function SolutionDemo() {
+  const [active, setActive] = useState(0);
+  const [stage, setStage] = useState(0);
+  const scenario = demoScenarios[active];
+  return <section className="section demo-section" id="ukazky"><div className="container">
+    <div className="section-heading"><div><span className="eyebrow">02 / UKÁŽKA RIEŠENIA</span><h2>Od reklamy až po<br/><span>zaplatenú faktúru.</span></h2></div><p>Predstavte si stavebnú firmu. Pozrite si, ako môžu naše služby pomôcť od prvého oslovenia zákazníka až po fakturáciu.</p></div>
+    <div className="demo-panel"><div className="demo-tabs" role="group" aria-label="Vyberte ukážku">{demoScenarios.map((item,i)=><button type="button" key={item.title} aria-pressed={active===i} className={active===i?"active":""} onClick={()=>{setActive(i);setStage(0);}}><item.icon size={19}/>{item.title}</button>)}</div>
+      <div className="demo-body"><div className="demo-intro"><span className="demo-kicker"><span className="tiny-dot"/> INTERAKTÍVNE DEMO</span><h3>{scenario.title} v praxi</h3><p>{scenario.intro}</p><button type="button" className="button primary" onClick={()=>setStage(stage===3?0:stage+1)}>{stage===0?scenario.action:stage===3?"Zopakovať ukážku":"Ďalší krok"} <ArrowRight size={17}/></button><div className="demo-progress" aria-label={"Krok "+stage+" z 3"}>{[1,2,3].map(i=><span key={i} className={stage>=i?"filled":""}/>)}</div><p className="demo-disclaimer">Simulácia s fiktívnymi údajmi, nie skutočné výsledky ani bežiaca automatizácia.</p></div>
+      <div className="demo-output" aria-live="polite">{scenario.steps.map(([title,description],i)=><div className={"demo-step"+(stage>i?" revealed":"")} key={active+"-"+i}><span className="demo-step-icon">{stage>i?<Check size={17}/>:("0"+(i+1))}</span><div><h4>{title}</h4><p>{stage>i?description:"Čaká na predchádzajúci krok."}</p></div></div>)}</div></div>
+    </div>
+  </div></section>;
+}
+
 export default function Home() {
   const [menu, setMenu] = useState(false);
   const [selected, setSelected] = useState("Individuálna ponuka");
@@ -52,26 +83,105 @@ export default function Home() {
     const main = mainRef.current, bolt = boltRef.current, svg = svgRef.current, base = baseRef.current, path = pathRef.current;
     if (!main || !bolt || !svg || !base || !path) return;
     let frame = 0, length = 0;
+    let anchors: { scroll: number; distance: number }[] = [];
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function draw() {
       if (!path) return;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = motion.matches ? 1 : Math.min(1, Math.max(0, window.scrollY / max));
-      path.style.strokeDashoffset = String(length * (1 - progress));
+      const current = window.scrollY;
+      let distance = motion.matches ? length : 0;
+      if (!motion.matches) {
+        for (let i = 1; i < anchors.length; i++) {
+          const a = anchors[i - 1], b = anchors[i];
+          if (current >= b.scroll) { distance = b.distance; continue; }
+          const t = Math.max(0, Math.min(1, (current - a.scroll) / Math.max(1, b.scroll - a.scroll)));
+          distance = a.distance + (b.distance - a.distance) * t;
+          break;
+        }
+      }
+      path.style.strokeDashoffset = String(Math.max(0, length - distance));
     }
     function measure() {
       if (!main || !bolt || !svg || !base || !path) return;
       const m = main.getBoundingClientRect(), b = bolt.getBoundingClientRect();
       const w = main.clientWidth, h = main.scrollHeight;
       const x = b.left - m.left + b.width / 2, y = b.bottom - m.top;
-      const rail = w - Math.max(8, Math.min(27, (w - 1160) / 4));
-      const turn = y + 76;
-      const d = "M " + x + " " + y + " C " + x + " " + (y + 60) + " " + (rail - 60) + " " + turn + " " + (rail - 28) + " " + turn + " Q " + rail + " " + turn + " " + rail + " " + (turn + 28) + " L " + rail + " " + Math.max(turn + 28, h - 30);
-      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-      base.setAttribute("d", d);
-      path.setAttribute("d", d);
-      length = path.getTotalLength();
-      path.style.strokeDasharray = length + " " + length;
+      const docTop = m.top + window.scrollY, max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const cards = Array.from(main.querySelectorAll<HTMLElement>(".service-card"));
+      const form = main.querySelector<HTMLFormElement>(".contact-form");
+      const right = w - (w < 760 ? 10 : 20), left = w < 760 ? 10 : 20;
+      let d = "M " + x + " " + y, cx = x, cy = y;
+      const stops: { y: number; distance: number }[] = [];
+      function addLine(nx:number,ny:number) {
+        d += " L " + nx + " " + ny; cx=nx; cy=ny;
+      }
+      function addCurve(qx:number,qy:number,nx:number,ny:number) {
+        d += " Q " + qx + " " + qy + " " + nx + " " + ny; cx=nx; cy=ny;
+      }
+      function stop(at:number) {
+        path!.setAttribute("d",d);
+        stops.push({y:at,distance:path!.getTotalLength()});
+      }
+      const first = cards[0]?.getBoundingClientRect();
+      const turnY = Math.min(y+95, first ? first.top-m.top-45 : y+95);
+      d += " C " + x + " " + (y+32) + " " + (right-45) + " " + turnY + " " + (right-20) + " " + turnY;
+      cx=right-20;cy=turnY;
+      addCurve(right,turnY,right,turnY+20);
+      stop(turnY+20);
+      cards.forEach((card,i)=>{
+        const r=card.getBoundingClientRect();
+        const top=r.top-m.top, bottom=r.bottom-m.top;
+        const side=i%2===0?right:left;
+        // Swap sides only in the empty gap between service rows.
+        if (cx!==side) {
+          const cross=top-24, radius=Math.min(12,Math.abs(side-cx)/3), dir=side>cx?1:-1;
+          addLine(cx,cross-radius);addCurve(cx,cross,cx+dir*radius,cross);
+          addLine(side-dir*radius,cross);addCurve(side,cross,side,cross+radius);
+        }
+        addLine(side,bottom+17);
+        stop(bottom+17);
+      });
+      // Follow alternating edges of subsequent sections, switching in section padding.
+      const sections=Array.from(main.querySelectorAll<HTMLElement>("#ukazky, #proces, #cennik, #faq"));
+      sections.forEach((section,i)=>{
+        const r=section.getBoundingClientRect(), top=r.top-m.top, bottom=r.bottom-m.top;
+        const side=i%2===0?left:right;
+        if(cx!==side){
+          const cross=top+24,radius=12,dir=side>cx?1:-1;
+          addLine(cx,cross-radius);addCurve(cx,cross,cx+dir*radius,cross);
+          addLine(side-dir*radius,cross);addCurve(side,cross,side,cross+radius);
+        }
+        addLine(side,bottom-16);stop(bottom-16);
+      });
+      if(form){
+        const f=form.getBoundingClientRect(), pad=w<760?10:15;
+        const fl=f.left-m.left-pad, fr=f.right-m.left+pad, ft=f.top-m.top-pad, fb=f.bottom-m.top+pad;
+        const radius=12;
+        if(cx!==right){
+          const cross=Math.max(cy+24,ft-48),dir=right>cx?1:-1;
+          addLine(cx,cross-radius);addCurve(cx,cross,cx+dir*radius,cross);addLine(right-dir*radius,cross);addCurve(right,cross,right,cross+radius);
+        }
+        // Enter the contact panel from the right, then trace the form's perimeter.
+        addLine(right,ft);addLine(fr,ft);
+        stop(ft);
+        addLine(fl+radius,ft);addCurve(fl,ft,fl,ft+radius);
+        addLine(fl,fb-radius);addCurve(fl,fb,fl+radius,fb);
+        addLine(fr-radius,fb);addCurve(fr,fb,fr,fb-radius);
+        addLine(fr,ft+radius);
+        // Finish with a small rounded corner just below the entry point.
+        addCurve(fr,ft+2,fr-radius,ft+2);
+      } else { addLine(cx,h-25); }
+      svg.setAttribute("viewBox","0 0 "+w+" "+h);
+      base.setAttribute("d",d);path.setAttribute("d",d);
+      length=path.getTotalLength();
+      path.style.strokeDasharray=length+" "+length;
+      // Tie milestones to viewport position so the line follows actual scroll pixels.
+      anchors=[{scroll:0,distance:0}];
+      stops.forEach(s=>{
+        const last=anchors[anchors.length-1];
+        const at=Math.min(max-1,Math.max(last.scroll+1,docTop+s.y-window.innerHeight*.72));
+        if(at>last.scroll && at<max)anchors.push({scroll:at,distance:s.distance});
+      });
+      anchors.push({scroll:max,distance:length});
       draw();
     }
     function scroll() {
@@ -81,6 +191,7 @@ export default function Home() {
     const observer = new ResizeObserver(measure);
     observer.observe(main);
     observer.observe(bolt);
+    main.querySelectorAll('.service-card, .contact-form, #ukazky, #proces, #cennik, #faq').forEach(el=>observer.observe(el));
     measure();
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", measure);
@@ -100,7 +211,7 @@ export default function Home() {
           <Logo/>
           <button type="button" className="menu-toggle" aria-expanded={menu} aria-controls="navigation-links" aria-label={menu ? "Zatvoriť menu" : "Otvoriť menu"} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
           <div id="navigation-links" className={"nav-links" + (menu ? " open" : "")}>
-            <a onClick={() => setMenu(false)} href="#sluzby">Služby</a><a onClick={() => setMenu(false)} href="#proces">Ako pracujeme</a><a onClick={() => setMenu(false)} href="#cennik">Cenník</a><a onClick={() => setMenu(false)} href="#faq">FAQ</a>
+            <a onClick={() => setMenu(false)} href="#sluzby">Služby</a><a onClick={() => setMenu(false)} href="#ukazky">Ukážky</a><a onClick={() => setMenu(false)} href="#proces">Ako pracujeme</a><a onClick={() => setMenu(false)} href="#cennik">Cenník</a><a onClick={() => setMenu(false)} href="#faq">FAQ</a>
           </div>
           <a className="button nav-cta" href="#kontakt" onClick={() => setMenu(false)}>Kontakt <ArrowUpRight size={17}/></a>
         </nav>
@@ -114,11 +225,14 @@ export default function Home() {
           </div>
           <div className="container hero-bottom"><span>01 — ZAPI</span><a href="#sluzby">POSUŇTE SA NIŽŠIE <ArrowDown size={13}/></a><span>BUILT FOR GROWTH</span></div>
         </section>
-        <section className="section" id="sluzby"><div className="container"><div className="section-heading"><div><span className="eyebrow">01 / NAŠE SLUŽBY</span><h2>Tri služby.<br/><span>Jeden smer.</span></h2></div><p>Získavajte nových zákazníkov a zjednodušte procesy, ktoré vám každý deň zaberajú čas.</p></div><div className="services-grid">{services.map(s => <article className="service-card" key={s.no}><div className="card-top"><span className="service-icon"><s.icon size={23}/></span><span>{s.no} / ZAPI</span></div><ServiceVisual type={s.visual}/><h3>{s.title}</h3><p className="service-lead">{s.lead}</p><p>{s.description}</p><ul>{s.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul><a className="inline-link" href="#kontakt" onClick={() => choosePlan(s.title)}>Mám záujem <ArrowUpRight size={17}/></a></article>)}</div><p className="illustration-note">Grafiky zobrazujú príklady fungovania služieb, nie reálne výsledky klientov.</p></div></section>
-        <section className="section process-section" id="proces"><div className="container process-grid"><div><span className="eyebrow">02 / SPOLUPRÁCA</span><h2>Od nápadu<br/>k <span>výsledkom.</span></h2><p className="section-copy">Bez zbytočných komplikácií. Najprv pochopíme vaše podnikanie, potom vytvoríme riešenie, ktoré dáva zmysel práve vám.</p><a href="#kontakt" className="inline-link">Poďme sa porozprávať <ArrowRight size={17}/></a></div><div className="steps">{steps.map(([title,desc],i) => <article className="step" key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={18}/></article>)}</div></div></section>
-        <section className="section" id="cennik"><div className="container"><div className="section-heading"><div><span className="eyebrow">03 / BALÍKY</span><h2>Vyberte si svoj<br/><span>ďalší krok.</span></h2></div><p>Pre menšie firmy aj rastúce podnikanie. Rozsah a konkrétne podmienky potvrdíme pred spoluprácou.</p></div><div className="plans-grid">{plans.map(plan => <article key={plan.name} className={"plan" + (plan.featured ? " featured" : "")}><div className="plan-top"><h3>{plan.name}</h3>{plan.featured && <span>ODPORÚČAME</span>}</div><p>{plan.description}</p><div className="price"><small>od</small> {plan.price}<sup>€</sup><span> / mesiac</span></div><ul>{plan.items.map(item => <li key={item}><Check size={17}/>{item}</li>)}</ul><a className={"button " + (plan.featured ? "primary" : "secondary")} href="#kontakt" onClick={() => choosePlan("ZAPI " + plan.name)}>Vybrať balík <ArrowUpRight size={17}/></a></article>)}</div><p className="pricing-note">Orientačné ceny. Reklamný rozpočet, externé nástroje a prípadné jednorazové implementácie nie sú zahrnuté. Platba sa nespúšťa automaticky.</p></div></section>
-        <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow">04 / OTÁZKY</span><h2>Dobré vedieť.</h2><p className="section-copy">O spolupráci so ZAPI, marketingu a automatizáciách.</p></div><div className="faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}<ChevronDown size={19}/></summary><p>{a}</p></details>)}</div></div></section>
-        <section className="section contact-section" id="kontakt"><div className="container contact-panel"><div className="contact-copy"><span className="eyebrow">05 / KONTAKT</span><h2>Poďme tvoriť<br/><span>niečo lepšie.</span></h2><p>Napíšte nám, čo chcete dosiahnuť. Spoločne navrhneme vhodný ďalší krok.</p><div className="contact-symbol" aria-hidden="true"><Zap size={110} fill="currentColor" strokeWidth={1}/></div></div><form className="contact-form" onSubmit={event => {event.preventDefault(); setSubmitted(true);}}><label htmlFor="name">Meno a priezvisko<input id="name" name="name" placeholder="Vaše meno" autoComplete="name" required onChange={() => setSubmitted(false)}/></label><label htmlFor="email">E-mail<input id="email" name="email" type="email" placeholder="vas@email.sk" autoComplete="email" required onChange={() => setSubmitted(false)}/></label><label htmlFor="service">Služba / balík<select id="service" name="service" value={selected} onChange={event => choosePlan(event.target.value)}>{["Individuálna ponuka", ...services.map(s => s.title), ...plans.map(p => "ZAPI " + p.name)].map(item => <option key={item}>{item}</option>)}</select></label><label htmlFor="message">Čo potrebujete?<textarea id="message" name="message" placeholder="Stručne nám opíšte váš projekt…" rows={3} required onChange={() => setSubmitted(false)}/></label><button className="button primary" type="submit">Vyskúšať formulár <ArrowUpRight size={18}/></button><p className="form-note">Testovací formulár. Zatiaľ neodosiela ani neukladá žiadne údaje; používajte iba fiktívne kontakty.</p>{submitted && <p className="form-result" role="status"><CircleCheck size={19}/> Údaje prešli kontrolou. V tejto ukážke sa dopyt neodoslal.</p>}</form></div></section>
+        <section className="section" id="sluzby"><div className="container">
+          <div className="section-heading"><div><span className="eyebrow">01 / NAŠE SLUŽBY</span><h2>Tri služby.<br/><span>Tri konkrétne riešenia.</span></h2></div><p>Získavajte nových zákazníkov a zjednodušte procesy, ktoré vám každý deň zaberajú čas.</p></div>
+          <div className="services-grid">{services.map(s => <article className="service-card" key={s.no}><div className="service-info"><div className="card-top"><span className="service-icon"><s.icon size={23}/></span><span>{s.no} / ZAPI</span></div><h3>{s.title}</h3><div className="service-problem"><span>VÁŠ PROBLÉM</span><p>{s.problem}</p></div><div className="service-solution"><span>NAŠE RIEŠENIE</span><p>{s.solution}</p></div><ul>{s.items.map(item => <li key={item}><Check size={15}/>{item}</li>)}</ul><a className="inline-link" href="#kontakt" onClick={() => choosePlan(s.title)}>Mám záujem <ArrowUpRight size={17}/></a></div><div className="service-preview"><ServiceVisual type={s.visual}/><div className="service-benefit"><span><Check size={16}/> ČO ZÍSKATE</span><p>{s.benefit}</p></div></div></article>)}</div><p className="illustration-note">Grafiky zobrazujú príklady fungovania služieb, nie reálne výsledky klientov.</p></div></section>
+        <SolutionDemo/>
+        <section className="section process-section" id="proces"><div className="container process-grid"><div><span className="eyebrow">03 / SPOLUPRÁCA</span><h2>Od nápadu<br/>k <span>výsledkom.</span></h2><p className="section-copy">Bez zbytočných komplikácií. Najprv pochopíme vaše podnikanie, potom vytvoríme riešenie, ktoré dáva zmysel práve vám.</p><a href="#kontakt" className="inline-link">Poďme sa porozprávať <ArrowRight size={17}/></a></div><div className="steps">{steps.map(([title,desc],i) => <article className="step" key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={18}/></article>)}</div></div></section>
+        <section className="section" id="cennik"><div className="container"><div className="section-heading"><div><span className="eyebrow">04 / BALÍKY</span><h2>Vyberte si svoj<br/><span>ďalší krok.</span></h2></div><p>Pre menšie firmy aj rastúce podnikanie. Rozsah a konkrétne podmienky potvrdíme pred spoluprácou.</p></div><div className="plans-grid">{plans.map(plan => <article key={plan.name} className={"plan" + (plan.featured ? " featured" : "")}><div className="plan-top"><h3>{plan.name}</h3>{plan.featured && <span>ODPORÚČAME</span>}</div><p>{plan.description}</p><div className="price"><small>od</small> {plan.price}<sup>€</sup><span> / mesiac</span></div><ul>{plan.items.map(item => <li key={item}><Check size={17}/>{item}</li>)}</ul><a className={"button " + (plan.featured ? "primary" : "secondary")} href="#kontakt" onClick={() => choosePlan("ZAPI " + plan.name)}>Vybrať balík <ArrowUpRight size={17}/></a></article>)}</div><p className="pricing-note">Orientačné ceny. Reklamný rozpočet, externé nástroje a prípadné jednorazové implementácie nie sú zahrnuté. Platba sa nespúšťa automaticky.</p></div></section>
+        <section className="section faq-section" id="faq"><div className="container faq-grid"><div><span className="eyebrow">05 / OTÁZKY</span><h2>Dobré vedieť.</h2><p className="section-copy">O spolupráci so ZAPI, marketingu a automatizáciách.</p></div><div className="faq-list">{faqs.map(([q,a]) => <details key={q}><summary>{q}<ChevronDown size={19}/></summary><p>{a}</p></details>)}</div></div></section>
+        <section className="section contact-section" id="kontakt"><div className="container contact-panel"><div className="contact-copy"><span className="eyebrow">06 / KONTAKT</span><h2>Poďme tvoriť<br/><span>niečo lepšie.</span></h2><p>Napíšte nám, čo chcete dosiahnuť. Spoločne navrhneme vhodný ďalší krok.</p><div className="contact-symbol" aria-hidden="true"><Zap size={110} fill="currentColor" strokeWidth={1}/></div></div><form className="contact-form" onSubmit={event => {event.preventDefault(); setSubmitted(true);}}><label htmlFor="name">Meno a priezvisko<input id="name" name="name" placeholder="Vaše meno" autoComplete="name" required onChange={() => setSubmitted(false)}/></label><label htmlFor="email">E-mail<input id="email" name="email" type="email" placeholder="vas@email.sk" autoComplete="email" required onChange={() => setSubmitted(false)}/></label><label htmlFor="service">Služba / balík<select id="service" name="service" value={selected} onChange={event => choosePlan(event.target.value)}>{["Individuálna ponuka", ...services.map(s => s.title), ...plans.map(p => "ZAPI " + p.name)].map(item => <option key={item}>{item}</option>)}</select></label><label htmlFor="message">Čo potrebujete?<textarea id="message" name="message" placeholder="Stručne nám opíšte váš projekt…" rows={3} required onChange={() => setSubmitted(false)}/></label><button className="button primary" type="submit">Vyskúšať formulár <ArrowUpRight size={18}/></button><p className="form-note">Testovací formulár. Zatiaľ neodosiela ani neukladá žiadne údaje; používajte iba fiktívne kontakty.</p>{submitted && <p className="form-result" role="status"><CircleCheck size={19}/> Údaje prešli kontrolou. V tejto ukážke sa dopyt neodoslal.</p>}</form></div></section>
       </main>
       <footer className="footer"><div className="container footer-inner"><Logo/><span>Marketing &amp; automatizácie pre moderné firmy.</span><span>© ZAPI {new Date().getFullYear()}</span></div></footer>
     </>
