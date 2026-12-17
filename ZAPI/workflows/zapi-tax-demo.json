@@ -1,0 +1,71 @@
+{
+  "name": "ZAPI – Daňové podklady (DEMO)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c2303400-5a81-4a05-a72e-d64f6dc51711",
+      "name": "Spustiť demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Fiktívne údaje, nie skutočné účtovníctvo.\nreturn [{json: {\n  clientId: \"DEMO-SZCO\", year: 2026,\n  invoices: Array.from({length: 12}, (_, i) => ({id: \"DEMO-\" + String(i+1).padStart(3,\"0\"), amountCents: 50000})),\n  statements: Array.from({length: 11}, (_, i) => i+1),\n  contributionConfirmation: false\n}}];"
+      },
+      "id": "c2303400-5a81-4a05-a72e-d64f6dc51712",
+      "name": "Fiktívne doklady",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nconst seen = new Set(), duplicateIds = new Set(), invalid = [];\nlet amountCents = 0;\nfor (const invoice of d.invoices) {\n  if (!invoice.id || !Number.isSafeInteger(invoice.amountCents)) {\n    invalid.push(invoice.id || \"bez identifikátora\");\n    continue;\n  }\n  if (seen.has(invoice.id)) { duplicateIds.add(invoice.id); continue; }\n  seen.add(invoice.id);\n  amountCents += invoice.amountCents;\n}\nconst uniqueMonths = new Set(d.statements.filter(m => Number.isInteger(m) && m >= 1 && m <= 12));\nconst missingMonths = Array.from({length:12},(_,i)=>i+1).filter(m=>!uniqueMonths.has(m));\nconst missing = missingMonths.map(m => \"Bankový výpis \" + d.year + \"-\" + String(m).padStart(2,\"0\"));\nif (!d.contributionConfirmation) missing.push(\"Potvrdenie o odvodoch\");\nconst needsReview = missing.length > 0 || duplicateIds.size > 0 || invalid.length > 0;\nreturn [{json:{\n  clientId:d.clientId, year:d.year, invoiceCount:seen.size, statementCount:uniqueMonths.size,\n  invoiceTotalEUR:(amountCents/100).toFixed(2), missingDocuments:missing,\n  duplicateInvoiceIds:[...duplicateIds], invalidInvoices:invalid,\n  status:needsReview?\"NA DOPLNENIE / KONTROLU\":\"NA ODBORNÚ KONTROLU\",\n  note:\"Len demo kontroly podkladov. Suma faktúr nie je základ dane ani prijatý príjem. Výpočet dane a podanie nie sú súčasťou workflow.\"\n}}];"
+      },
+      "id": "c2303400-5a81-4a05-a72e-d64f6dc51713",
+      "name": "Kontrola a prehľad",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Spustiť demo": {
+      "main": [
+        [
+          {
+            "node": "Fiktívne doklady",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fiktívne doklady": {
+      "main": [
+        [
+          {
+            "node": "Kontrola a prehľad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
