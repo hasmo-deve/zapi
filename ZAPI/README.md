@@ -1,4 +1,4 @@
-# ZAPI – redizajn v1
+# ZAPI – marketing a automatizácie
 
 Súkromný vývojový náhľad v Codespaces. Nezverejňovať pred schválením.
 
@@ -10,13 +10,12 @@ npm run dev -- --hostname 0.0.0.0
 ```
 V záložke Ports otvorte port 3000 v prehliadači. Ponechajte viditeľnosť portu Private.
 
-## Prvá verzia
-- Responzívna stránka v slovenčine: Meta Ads, automatizácia dopytov, automatizácia faktúr.
-- Svetlofialové akcenty, animované logo a SVG čiara viazaná na skutočnú pozíciu scrollu; rešpektuje reduced motion.
-- Výber balíka predvyplní formulár; mobilné menu a FAQ.
-- Formulár je výslovne iba demo, nevytvára sieťové požiadavky, neodosiela ani neukladá dáta.
+## Aktuálna verzia
+- Responzívna stránka v slovenčine: marketing (Meta Ads), automatizácia dopytov a faktúr.
+- Čierna, modrá a biela; modré logo, animovaný blesk a čiara sledujúca scroll na širokých obrazovkách; rešpektuje reduced motion.
+- Interaktívne ukážky, výber balíka vo formulári, mobilné menu a FAQ.
+- Formulár iba overuje údaje, neodosiela ich ani neukladá. Používajte fiktívne kontakty.
 - Ceny sú pracovný návrh. Platby, n8n, Meta a fakturácia zatiaľ nie sú prepojené.
-- Zákaz indexovania je nastavený v metadata, ale nie je náhradou za súkromný hosting.
-- Žiadne prihlasovanie, účty klientov ani databáza.
+- Bez prihlasovania, klientskych účtov a databázy. Metadata zakazujú indexovanie; nejde o ochranu prístupu.
 
-Pred publikovaním: overiť finálne ceny, firemné údaje a zásady ochrany údajov; zapojiť a otestovať služby; odstrániť demo označenie až po funkčnom napojení; preveriť závislosti a bezpečnostné aktualizácie; upraviť robots podľa rozhodnutia vlastníka.
+Pred publikovaním: overiť ceny, firemné údaje, kontakt a ochranu údajov, zapojiť a otestovať reálne integrácie, preveriť závislosti a bezpečnostné aktualizácie a upraviť robots podľa rozhodnutia vlastníka.

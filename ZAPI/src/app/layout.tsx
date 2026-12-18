@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ZAPI – Viac zákazníkov. Menej rutiny.",
-  description: "Marketing, Meta Ads, automatizácia dopytov, faktúr a prípravy podkladov k daňovým priznaniam.",
+  description: "ZAPI pomáha firmám s marketingom, získavaním zákazníkov a automatizáciou dopytov a faktúr.",
   robots: { index: false, follow: false },
 };
 
